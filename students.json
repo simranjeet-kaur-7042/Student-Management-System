@@ -1,0 +1,16 @@
+[
+    {
+        "student_id": 7042,
+        "name": "Simranjeet Kaur",
+        "age": 22,
+        "course": "MCA",
+        "marks": 95.0
+    },
+    {
+        "student_id": 7012,
+        "name": "Diksha Verma",
+        "age": 23,
+        "course": "MCA",
+        "marks": 92.0
+    }
+]

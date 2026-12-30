@@ -1,0 +1,148 @@
+Practical Task: Student Record Management System
+
+1. Problem Statement
+
+Develop a Student Record Management System that allows an administrator to manage student information.
+
+The application should support the following operations:
+
+1. Add a new student.
+2. View all students.
+3. Search for a student using their ID.
+4. Update student details.
+5. Delete a student record.
+6. Calculate the average marks of all students.
+
+Each student should have the following attributes:
+
+| Attribute  | Data Type |
+| ---------- | --------- |
+| Student ID | Integer   |
+| Name       | String    |
+| Age        | Integer   |
+| Course     | String    |
+| Marks      | Float     |
+
+ 2. Technical Requirements
+
+Students must implement all four concepts in the application.
+
+ A. Object-Oriented Programming 
+
+Create a class named `Student` with:
+
+- Constructor to initialize student details.
+- Instance methods to display and update student information.
+- A class named `StudentManager` to manage student records.
+- Separate methods for adding, searching, updating and deleting students.
+
+Expected structure:
+
+```
+class Student:    def __init__(self, student_id, name, age, course, marks):        pass    def display_details(self):        passclass StudentManager:    def add_student(self):        pass    def view_students(self):        pass    def search_student(self):        pass    def update_student(self):        pass    def delete_student(self):        pass
+```
+
+B. File Handling
+
+The application must store student records in a file.
+
+Requirements:
+
+- Store records in `students.json`.
+- Load existing records when the application starts.
+- Save records whenever a student is added, updated or deleted.
+- Handle the situation when the file does not exist.
+- Ensure existing records are not lost when new records are added.
+
+C. Exception Handling
+
+Implement appropriate exception handling for the following situations:
+
+1. User enters a string instead of an integer for Student ID.
+2. User enters invalid marks (negative or greater than 100).
+3. User searches for a student ID that does not exist.
+4. User tries to add a student with an existing ID.
+5. JSON file contains invalid or corrupted data.
+6. File operation fails due to permission or other I/O errors.
+
+Students should use appropriate `try-except` blocks and create at least one custom exception.
+
+Example:
+
+```
+class StudentAlreadyExistsError(Exception):    pass
+```
+
+D. Decorators
+
+Implement the following two decorators.
+
+1. Log Operation Decorator
+
+Create a decorator named `log_operation` that logs every operation performed by the user.
+
+Example:
+
+```
+@log_operationdef add_student(self):    pass
+```
+
+Whenever an operation is executed, record the following in `activity.log`:
+
+```
+2026-12-22 12:30:00 - add_student executed
+2026-12-22 12:32:00 - search_student executed
+2026-12-22 12:35:00 - delete_student executed
+```
+
+2. Validate Admin Decorator
+
+Create a decorator named `admin_required` that allows only an authenticated administrator to execute operations such as adding, updating and deleting students.
+
+For this assignment, students can use a simple hardcoded username and password.
+
+Example:
+
+```
+@admin_requireddef delete_student(self):    pass
+```
+
+If the user is not authenticated:
+
+```
+Access Denied! Admin login required.
+```
+
+3. Expected Application Menu
+
+The application should display the following menu:
+
+```
+==================================
+     STUDENT MANAGEMENT SYSTEM
+==================================
+
+1. Admin Login
+2. Add Student
+3. View All Students
+4. Search Student
+5. Update Student
+6. Delete Student
+7. Calculate Average Marks
+8. Exit
+
+Enter your choice:
+```
+
+Students should be able to interact with the application through a continuous menu-driven loop.
+
+5. Next Level
+
+- Create a `Teacher` class and demonstrate inheritance.
+- Add a decorator that restricts an operation to a maximum of 3 attempts.
+- Maintain a separate login history file.
+- Add a feature to export student records to CSV.
+- Implement a decorator that measures the execution time of each operation.
+
+
+
